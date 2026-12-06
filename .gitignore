@@ -1,0 +1,22 @@
+node_modules/
+functions/node_modules/
+.cache/
+tmp/
+.firebase/
+*-debug.log*
+functions/dist/
+assets/generated/
+playwright-report/
+test-results/
+scripts/firebase.config.js
+scripts/config.js
+dist/
+functions/.secret.local
+functions/.env
+functions/.env.*
+
+# 과제 원본 자료 (저장소에 올리지 않음)
+16-C-1-03.pdf
+프로젝트_명세서_정리.md
+
+16-C-1-05.pdf

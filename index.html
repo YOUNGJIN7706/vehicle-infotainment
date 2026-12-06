@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b10">
+    <title>IVI System</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310151b'/%3E%3Cpath d='M18 15h8v34h-8zm20 0h8L35 49h-8z' fill='%2372b8d1'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./assets/vendor/maplibre-gl.css">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./styles/navigation.css">
+    <link rel="stylesheet" href="./styles/logs.css">
+    <link rel="stylesheet" href="./styles/chatbot.css">
+    <link rel="stylesheet" href="./styles/profiles.css">
+    <link rel="stylesheet" href="./styles/dashboard.css">
+    <script type="module" src="./assets/vendor/model-viewer.min.js"></script>
+    <!-- 실행 환경 설정(키·Firebase 모드). 번들에 넣지 않고 배포 환경마다 바꾼다. -->
+    <script src="./scripts/config.js"></script>
+    <script src="./scripts/firebase.config.js"></script>
+    <script src="./assets/vendor/maplibre-gl.js" onerror="window.mapLibreFailed = true" defer></script>
+</head>
+<body>
+    <!-- PJT5 F508: 전체 화면은 Vue.js 앱(src/App.vue)이 렌더링한다. 빌드: npm run build -->
+    <div id="app"></div>
+    <noscript>IVI System을 사용하려면 JavaScript를 켜 주세요.</noscript>
+    <script type="module" src="./assets/generated/main.js"></script>
+</body>
+</html>

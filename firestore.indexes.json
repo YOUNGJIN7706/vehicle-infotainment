@@ -1,0 +1,35 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "telematics_logs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "log.user", "order": "ASCENDING" },
+        { "fieldPath": "log.timestampMs", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "telematics_logs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "log.level", "order": "ASCENDING" },
+        { "fieldPath": "log.timestampMs", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "telematics_logs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "log.user", "order": "ASCENDING" },
+        { "fieldPath": "log.level", "order": "ASCENDING" },
+        { "fieldPath": "log.timestampMs", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": [
+    { "collectionGroup": "raw_telematics_logs", "fieldPath": "raw", "indexes": [] },
+    { "collectionGroup": "telematics_logs", "fieldPath": "log.message", "indexes": [] },
+    { "collectionGroup": "telematics_logs", "fieldPath": "log.telemetry", "indexes": [] },
+    { "collectionGroup": "telematics_logs", "fieldPath": "log.missingFields", "indexes": [] }
+  ]
+}

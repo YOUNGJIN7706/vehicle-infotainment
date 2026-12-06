@@ -1,0 +1,80 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function member() {
+      return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+    function admin() {
+      return member() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    function validProfile(data, uid) {
+      return data.keys().hasOnly(['uid','email','nickname','role','photoURL','wallpaperURL','createdAt','updatedAt'])
+        && data.keys().hasAll(['uid','email','nickname','role','photoURL','wallpaperURL','createdAt','updatedAt'])
+        && data.uid == uid && data.email is string && data.email.size() <= 254
+        && data.nickname is string && data.nickname.size() > 0 && data.nickname.size() <= 24
+        && data.role in ['user','admin']
+        && data.photoURL is string && data.photoURL.size() <= 2048
+        && data.wallpaperURL is string && data.wallpaperURL.size() <= 2048;
+    }
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || admin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && validProfile(request.resource.data, uid)
+        && request.resource.data.email == request.auth.token.email.lower()
+        && request.resource.data.role == 'user'
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+      allow update: if validProfile(request.resource.data, uid) && request.resource.data.updatedAt == request.time
+        && ((member() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname','photoURL','wallpaperURL','updatedAt']))
+          || (admin() && request.auth.uid != uid && resource.data.role == 'user'
+          && request.resource.data.role == 'admin'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role','updatedAt'])));
+      allow delete: if false;
+    }
+    match /profile_directory/{uid} {
+      allow read: if true;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid','nickname','photoURL'])
+        && request.resource.data.keys().hasAll(['uid','nickname','photoURL'])
+        && request.resource.data.uid == uid
+        && request.resource.data.nickname == getAfter(/databases/$(database)/documents/users/$(uid)).data.nickname
+        && request.resource.data.photoURL == getAfter(/databases/$(database)/documents/users/$(uid)).data.photoURL;
+      allow delete: if false;
+    }
+    match /raw_telematics_logs/{logId} {
+      allow read: if signedIn();
+      // Keep the uploader ID for auditability, while allowing every signed-in
+      // user to view the shared system log stream.
+      allow create: if signedIn() && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['ownerId', 'uploadId', 'fileName', 'lineNumber', 'raw', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['ownerId', 'uploadId', 'fileName', 'lineNumber', 'raw', 'status', 'createdAt'])
+        && request.resource.data.raw is string
+        && request.resource.data.raw.size() > 0 && request.resource.data.raw.size() <= 16000
+        && request.resource.data.fileName is string && request.resource.data.fileName.size() <= 255
+        && request.resource.data.uploadId is string && request.resource.data.uploadId.size() <= 128
+        && request.resource.data.lineNumber is int && request.resource.data.lineNumber > 0
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+    match /telematics_logs/{logId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    // F314: 챗봇 대화는 작성자 본인만 읽고 쓸 수 있다(로그와 달리 비공개).
+    match /chat_messages/{uid}/messages/{messageId} {
+      allow read, delete: if member() && request.auth.uid == uid;
+      allow create: if member() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['role', 'content', 'createdAt'])
+        && request.resource.data.keys().hasAll(['role', 'content', 'createdAt'])
+        && request.resource.data.role in ['user', 'assistant']
+        && request.resource.data.content is string
+        && request.resource.data.content.size() > 0 && request.resource.data.content.size() <= 4000
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+    }
+  }
+}

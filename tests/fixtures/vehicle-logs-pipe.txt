@@ -1,0 +1,10 @@
+[2025-07-06 09:57:00 | user_ssafy | INFO | Speed= km/h  Accel=-2.7 m/s²  Brake=ON  Dist=184.3 km  EngTemp=77.9 °C  FuelEff=19.2 km/L
+[2025-07-05 14:44:00 | user_jisoo | INFO | Speed=41.4 km/h  Accel= m/s²  Brake=ON  Dist=64.0 km  EngTemp=72.9 °C  FuelEff=17.4 km/L
+[2025-07-05 18:14:00 | user_minji | CRITICAL | Event=AirbagDeployed  Speed=76.1 km/h  Accel= m/s²  Brake=ON  GForce=3.2G  EngTemp=146.0 °C  Location=33.4996,126.5312
+[2025-07-07 08:27:00 | user_ssafy | WARNING | Event=Collision  Impact=Medium  Speed=42.0 km/h  Accel=-5.0 m/s²  Brake=ON  Location=35.5384,129.3114
+[2025-07-06 09:43:00 | user_minji | INFO | Speed=100.8 km/h  Accel=-2.7 m/s²  Brake=ON  Dist=218.9 km  EngTemp=97.4 °C  FuelEff=11.6 km/L
+[2025-07-06 02:06:00 | user_ssafy | INFO | Speed=80.2 km/h  Accel=-2.8 m/s²  Brake=OFF  Dist=374.1 km  EngTemp=107.0 °C  FuelEff=8.9 km/L
+[2025-07-05 17:01:00 | user_minji | INFO | Speed=64.3 km/h  Accel=1.4 m/s²  Brake=ON  Dist=261.4 km  EngTemp=104.4 °C  FuelEff=6.7 km/L
+[2025-07-05 14:03:00 | user_minji | INFO | Speed=109.9 km/h  Accel=2.8 m/s²  Brake=OFF  Dist=41.4 km  EngTemp=74.7 °C  FuelEff= km/L
+[2025-07-06 19:47:00 | user_ssafy | INFO | Speed=96.5 km/h  Accel=-2.2 m/s²  Brake=OFF  Dist=420.2 km  EngTemp=97.4 °C  FuelEff=10.3 km/L
+[2025-07-07 00:13:00 | user_jisoo | WARNING | Event=Collision  Impact=High  Speed=58.3 km/h  Accel=-11.3 m/s²  Brake=ON  Location=37.5665,126.9780

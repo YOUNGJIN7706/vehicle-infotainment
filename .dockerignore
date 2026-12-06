@@ -1,0 +1,20 @@
+# 빌드에 필요 없는 것
+.git
+.github
+node_modules
+functions/node_modules
+assets/generated
+dist
+tests
+playwright-report
+test-results
+docs
+*.md
+*.pdf
+
+# 실제 키가 든 설정 파일은 이미지에 넣지 않는다 (Docker Hub 이미지는 공개됨).
+# 서버에서 docker run -v 로 마운트한다.
+scripts/config.js
+scripts/firebase.config.js
+functions/.secret.local
+functions/.env*
